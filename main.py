@@ -45,7 +45,6 @@ def remove_student(student_id):
    else:
       print("Cannot found the ID !!")
 
-
 #find student:
 def find_student(student_name):
    found = False
@@ -61,12 +60,18 @@ def find_student(student_name):
 def display_student():
    print(student_dict)
 
-
 #generate CSV:
-def generate_csv_file():
-   with open("students.csv", "w", newline="") as f:
-      writer = csv.writer(f)
-      writer.writerows(student_dict)
+def export_to_csv(student_dict, filename='students.csv'):
+    # Open the file in write mode
+    with open(filename, mode='w', newline='') as file:
+        writer = csv.writer(file)
+        
+        # Write the header
+        writer.writerow(['ID', 'Name', 'Age', 'Major'])
+        
+        # Write student data
+        for student_id, details in student_dict.items():
+            writer.writerow([student_id, details['name'], details['age'], details['major']])
 
 #read CSV file:
 def read_csv_file():
@@ -74,7 +79,6 @@ def read_csv_file():
     reader = csv.reader(f)
     for row in reader:
         print(row)
-
 
 while True:
    print('*'*50)
@@ -106,7 +110,7 @@ while True:
    elif function_choose == 5:
       display_student()
    elif function_choose == 6:
-      generate_csv_file()
+      export_to_csv(student_dict)
    elif function_choose == 7:
       read_csv_file()
    elif function_choose == 8:
